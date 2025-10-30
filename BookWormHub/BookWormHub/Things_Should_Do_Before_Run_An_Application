@@ -1,0 +1,85 @@
+------ for .env ------
+
+-- Set username and password in .env file where indicate like this  <user> or <password>, 
+-- mention db name end of it.
+
+                ---- for secret session key ----
+
+-- Generate 32byte String
+
+                ---- for DB -----
+
+-- in database create a these table which i provided down you can run at time all querys
+
+-- -- Enable UUID generation
+-- CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+-- -- Users table
+-- CREATE TABLE users (
+--   id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
+--   email TEXT NOT NULL UNIQUE,
+--   password_hash TEXT NOT NULL,
+--   name TEXT,
+--   bio TEXT,
+--   avatar_url TEXT,
+--   country TEXT NOT NULL DEFAULT 'IN',
+--   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- -- Genres table
+-- CREATE TABLE genres (
+--   id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
+--   name TEXT NOT NULL UNIQUE,
+--   image_url TEXT,
+--   description TEXT
+-- );
+
+-- -- Books cache table
+-- CREATE TABLE books_cache (
+--   id TEXT PRIMARY KEY,
+--   genre_id VARCHAR REFERENCES genres(id),
+--   title TEXT NOT NULL,
+--   authors TEXT,
+--   overview TEXT,
+--   image_url TEXT,
+--   download_url TEXT,
+--   preview_link TEXT,
+--   published_date TEXT,
+--   page_count INTEGER,
+--   cached_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- -- Notifications table
+-- CREATE TABLE notifications (
+--   id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
+--   user_id VARCHAR NOT NULL REFERENCES users(id),
+--   type TEXT NOT NULL,
+--   message TEXT NOT NULL,
+--   read BOOLEAN NOT NULL DEFAULT FALSE,
+--   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- -- Contact messages table
+-- CREATE TABLE contact_messages (
+--   id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
+--   user_id VARCHAR REFERENCES users(id),
+--   name TEXT,
+--   email TEXT NOT NULL,
+--   phone TEXT NOT NULL,
+--   country TEXT NOT NULL,
+--   message TEXT,
+--   book_id TEXT,
+--   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- -- Password reset tokens table
+-- CREATE TABLE password_reset_tokens (
+--   id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
+--   user_id VARCHAR NOT NULL REFERENCES users(id),
+--   token TEXT NOT NULL UNIQUE,
+--   expires_at TIMESTAMP NOT NULL,
+--   used BOOLEAN NOT NULL DEFAULT FALSE,
+--   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+-- );
+
+-- create db, open query tool paste this 
